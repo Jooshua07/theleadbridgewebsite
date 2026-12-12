@@ -1,0 +1,25 @@
+{
+  "brand": {
+    "name": "The Lead Bridge",
+    "tagline": "Connect · Grow · Succeed",
+    "motto": "Bridging Connections. Unlocking Opportunities. Empowering Growth."
+  },
+  "contact": {
+    "whatsappDisplay": "+260 966 440 668",
+    "whatsappDigits": "260966440668",
+    "email": "samulozelal@gmail.com",
+    "location": "Kamwala, Lusaka, Zambia",
+    "facebook": "https://www.facebook.com/share/1JXuy92X93/?mibextid=wwXIfr"
+  },
+  "siteUrl": null,
+  "previewNoindex": true,
+  "provisionalColors": {
+    "navy": "#062354",
+    "blue": "#123D80",
+    "gold": "#E9A319",
+    "paper": "#F2F6FA",
+    "white": "#FFFFFF",
+    "ink": "#182435"
+  },
+  "referenceRepository": "https://github.com/Jooshua07/matroxrltd"
+}

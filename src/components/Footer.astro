@@ -1,0 +1,28 @@
+---
+import { brand, contact, contactLinks, routes } from '../config/site';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+const year = new Intl.DateTimeFormat('en-ZM', { timeZone: 'Africa/Lusaka', year: 'numeric' }).format(new Date());
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Wordmark />
+      <p>{brand.motto}</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <h2>Explore</h2>
+      {routes.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="footer-contact">
+      <h2>Get in touch</h2>
+      <ul>
+        <li><a href={contactLinks.whatsapp}><Icon name="whatsapp" /> <span>WhatsApp <span class="footer-phone">{contact.whatsappDisplay}</span></span></a></li>
+        <li><a href={contactLinks.email}><Icon name="email" /> {contact.email}</a></li>
+        <li><a href={contactLinks.facebook}><Icon name="facebook" /> Facebook</a></li>
+        <li><span><Icon name="pin" /> {contact.location}</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">© {year} {brand.name}</div>
+</footer>

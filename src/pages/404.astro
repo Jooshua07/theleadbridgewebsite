@@ -1,0 +1,17 @@
+---
+import Icon from '../components/Icon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout noindex title="Page not found | The Lead Bridge" description="Find your way back to The Lead Bridge website.">
+  <section class="intro error-page">
+    <div class="container intro-inner">
+      <p class="eyebrow">404</p>
+      <h1>Page not found.</h1>
+      <p class="intro-description">The page you were looking for may have moved. You can return home or get in touch with us.</p>
+      <div class="actions">
+        <a class="button button-navy" href="/">Return home <Icon name="arrow" /></a>
+        <a class="button button-outline-dark" href="/contact/">Contact us <Icon name="diagonal" /></a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

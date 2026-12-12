@@ -1,0 +1,34 @@
+---
+import { enquiryFields, enquiryTypes } from '../config/enquiry';
+import Icon from './Icon.astro';
+---
+<section class="enquiry-panel" aria-labelledby="enquiry-title">
+  <span class="accent-rule" aria-hidden="true"></span>
+  <h2 id="enquiry-title">Make an enquiry</h2>
+  <form class="enquiry-form" data-enquiry>
+    <div class="form-field">
+      <label for="enquiry-name">Full name</label>
+      <input type="text" id="enquiry-name" autocomplete="name" maxlength={enquiryFields.fullName} required />
+    </div>
+    <div class="form-field">
+      <label for="enquiry-organisation">Business/organisation <span>(optional)</span></label>
+      <input type="text" id="enquiry-organisation" autocomplete="organization" maxlength={enquiryFields.organisation} />
+    </div>
+    <div class="form-field">
+      <label for="enquiry-type">Nature of enquiry</label>
+      <select id="enquiry-type" required>
+        {enquiryTypes.map(type => <option value={type}>{type}</option>)}
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="enquiry-message">Your message</label>
+      <textarea id="enquiry-message" rows="5" maxlength={enquiryFields.message} required></textarea>
+    </div>
+    <p id="enquiry-help" class="form-help">This will open WhatsApp with your enquiry ready to send. Review the message and press Send in WhatsApp. Your information is not stored by this website.</p>
+    <button class="button button-gold" type="submit" aria-describedby="enquiry-help" disabled>Continue to WhatsApp <Icon name="diagonal" /></button>
+    <noscript><p class="form-help">This form requires JavaScript. You can still contact us directly via WhatsApp or email.</p></noscript>
+  </form>
+</section>
+<script>
+  import '../scripts/enquiry';
+</script>

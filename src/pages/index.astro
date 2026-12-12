@@ -1,0 +1,53 @@
+---
+import Closing from '../components/Closing.astro';
+import Editorial from '../components/Editorial.astro';
+import Icon from '../components/Icon.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { brand } from '../config/site';
+
+const principles = [
+  ['Connect', 'Bring people and businesses together around shared needs and opportunities.'],
+  ['Grow', 'Encourage collaboration and access to new possibilities.'],
+  ['Succeed', 'Support meaningful relationships that create mutual value.'],
+];
+---
+<SiteLayout home title={`${brand.name} | ${brand.tagline}`} description="Discover The Lead Bridge, a business connectivity initiative bringing people, businesses and opportunities together. Get in touch to explore connections and collaboration.">
+  <section class="home-hero" data-hero>
+    <div class="hero-art" aria-hidden="true">
+      <img src="/images/bridge-hero.svg" width="1440" height="900" alt="" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow entrance">{brand.name} <span class="eyebrow-dot">·</span> <span class="hero-tagline">{brand.tagline}</span></p>
+      <h1 class="entrance"><span>Bridging Connections.</span> <span>Unlocking Opportunities.</span></h1>
+      <p class="hero-lead entrance">Empowering growth by bringing people, businesses and opportunities together.</p>
+      <div class="actions entrance">
+        <a class="button button-gold" href="/contact/">Let's Connect <Icon name="arrow" /></a>
+        <a class="button button-outline" href="/about-us/">Discover Our Purpose <Icon name="diagonal" /></a>
+      </div>
+    </div>
+    <div class="container hero-bottom">
+      <a href="#our-purpose" aria-label="Scroll to our purpose"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3.5v14m-5-5 5 5 5-5" /></svg></a>
+    </div>
+  </section>
+
+  <div id="our-purpose">
+    <Editorial title="A bridge to new opportunities" art="connections" paper link={{ href: '/about-us/', label: 'About The Lead Bridge' }}>
+      <p>The Lead Bridge is built around a simple idea. Meaningful connections can open new opportunities. We aim to make it easier for individuals and businesses to discover relevant products, services and potential partners, creating room for collaboration and shared growth.</p>
+    </Editorial>
+  </div>
+
+  <section class="section principles">
+    <div class="container">
+      <div class="section-heading" data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Our guiding principles</h2></div>
+      <div class="summary-grid">
+        {principles.map(([title, description]) => <article data-reveal><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <Editorial title="Bringing businesses and people together" art="opportunities" side="left" paper link={{ href: '/what-we-do/', label: 'Explore what we do' }}>
+    <p>Whether you are looking for a product or service, seeking to reach new customers, or interested in working together, we welcome conversations about how The Lead Bridge could help make the connection.</p>
+  </Editorial>
+
+  <Closing title="Great opportunities begin with a conversation." />
+</SiteLayout>

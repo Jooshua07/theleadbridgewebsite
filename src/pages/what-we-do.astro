@@ -1,0 +1,44 @@
+---
+import Closing from '../components/Closing.astro';
+import Editorial from '../components/Editorial.astro';
+import Intro from '../components/Intro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const focus = [
+  ['Product & Service Discovery', 'We welcome enquiries from people looking for products or services, and from suppliers or providers interested in reaching potential customers.'],
+  ['Partnership Opportunities', 'We encourage conversations with businesses and individuals interested in collaboration and mutual value.'],
+  ['Business Growth', 'Our vision is to help businesses expand their reach and discover new opportunities through meaningful connections.'],
+];
+const audiences = [
+  ['Individuals', 'Looking for products or services.'],
+  ['Suppliers and service providers', 'Seeking new connections.'],
+  ['Businesses and potential partners', 'Exploring collaboration.'],
+];
+---
+<SiteLayout title="What We Do | The Lead Bridge" description="Explore The Lead Bridge's areas of focus, from business connections to product and service discovery and partnership opportunities.">
+  <Intro label="What We Do" title="Creating connections. Opening possibilities." description="Our focus is bringing people and businesses closer to the opportunities they are looking for." />
+
+  <Editorial title="Business Connections" art="opportunities" side="left">
+    <p>We aim to connect individuals and businesses around relevant needs, interests and opportunities.</p>
+  </Editorial>
+
+  <section class="section focus-section">
+    <div class="container detail-layout">
+      <div class="section-heading" data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Areas of focus</h2></div>
+      <dl class="detail-list">
+        {focus.map(([term, description]) => <div data-reveal><dt>{term}</dt><dd>{description}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="container">
+      <div class="section-heading" data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Who can connect</h2></div>
+      <div class="summary-grid">
+        {audiences.map(([title, description]) => <article data-reveal><h3>{title}</h3><p>{description}</p></article>)}
+      </div>
+    </div>
+  </section>
+
+  <Closing title="Tell us what you are looking for." />
+</SiteLayout>

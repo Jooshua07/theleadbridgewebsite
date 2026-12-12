@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+import { routes } from '../config/site';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="site-header" data-header data-overlay={home ? '' : undefined}>
+  <div class="container header-inner">
+    <Wordmark />
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {routes.map(({ href, label }) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button header-cta" href="/contact/">Let's Connect <Icon name="diagonal" /></a>
+    <details class="mobile-nav" data-menu>
+      <summary>Menu <span class="menu-lines" aria-hidden="true"></span></summary>
+      <nav aria-label="Mobile navigation">
+        <div class="container mobile-links">
+          {routes.map(({ href, label }) => <a href={href} aria-current={current === href ? 'page' : undefined}>{label}<Icon name="arrow" /></a>)}
+          <a class="button button-gold" href="/contact/">Let's Connect <Icon name="diagonal" /></a>
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>

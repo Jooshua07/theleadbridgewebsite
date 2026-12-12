@@ -1,0 +1,38 @@
+---
+import Closing from '../components/Closing.astro';
+import Editorial from '../components/Editorial.astro';
+import Intro from '../components/Intro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const values = [
+  ['Integrity', 'Prioritising honesty and clarity in our interactions.'],
+  ['Collaboration', 'Recognising the value of working together.'],
+  ['Accessibility', 'Making connections and opportunities easier to discover.'],
+  ['Growth', 'Encouraging progress and mutual success.'],
+];
+---
+<SiteLayout title="About Us | The Lead Bridge" description="Learn about the purpose, mission and vision behind The Lead Bridge and its approach to business connectivity.">
+  <Intro label="About Us" title="About The Lead Bridge" description="We are building an initiative centred on meaningful connections, with the aim of bringing people, businesses and opportunities together for mutual growth." />
+
+  <section class="section">
+    <div class="container mission-grid">
+      <div data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Our mission</h2><p>To facilitate meaningful connections between individuals, businesses and opportunities, making it easier to discover possibilities and collaborate.</p></div>
+      <div data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Our vision</h2><p>To become a trusted network through which people and businesses can connect, collaborate and grow.</p></div>
+    </div>
+  </section>
+
+  <section class="section paper">
+    <div class="container detail-layout">
+      <div class="section-heading" data-reveal><span class="accent-rule" aria-hidden="true"></span><h2>Our values</h2></div>
+      <dl class="detail-list">
+        {values.map(([term, description]) => <div data-reveal><dt>{term}</dt><dd>{description}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <Editorial art="connections" title="Our direction">
+    <p>We aspire to develop an increasingly connected business ecosystem, bringing buyers, suppliers and service providers closer together. We are establishing the foundations of that vision, one meaningful connection at a time.</p>
+  </Editorial>
+
+  <Closing title="Be part of the conversation." />
+</SiteLayout>

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.netlify/
+.npm-cache/
+.qa-local/
+.env*
+*.log
+
+/The-Lead-Bridge-Codex-Brief.zip
+/assets/reference/
+/brief/*
+!/brief/site-config.json

@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; label?: string; href?: string }
+const { title, label = "Let's Connect", href = '/contact/' } = Astro.props;
+---
+<section class="closing">
+  <div class="container closing-inner">
+    <div class="closing-copy" data-reveal>
+      <span class="accent-rule" aria-hidden="true"></span>
+      <h2>{title}</h2>
+    </div>
+    <a class="button button-navy" href={href}>{label} <Icon name="arrow" /></a>
+  </div>
+</section>

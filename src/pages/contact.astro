@@ -1,0 +1,38 @@
+---
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import Intro from '../components/Intro.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { contact, contactLinks } from '../config/site';
+---
+<SiteLayout title="Contact | The Lead Bridge" description="Contact The Lead Bridge in Lusaka, Zambia, via WhatsApp or email to discuss products, services or business partnerships.">
+  <Intro label="Contact" title="Let's connect." description="Great opportunities begin with a conversation. Tell us what you are looking for or how you would like to work with us." />
+
+  <div class="section contact-section">
+    <div class="container contact-grid">
+      <section class="contact-details" aria-labelledby="contact-details-title">
+        <span class="accent-rule" aria-hidden="true"></span>
+        <h2 id="contact-details-title">Get in touch</h2>
+        <address>
+          <dl class="contact-list">
+            <div><dt><Icon name="whatsapp" /> WhatsApp</dt><dd><a href={contactLinks.whatsapp}>{contact.whatsappDisplay} <Icon name="diagonal" /></a></dd></div>
+            <div><dt><Icon name="email" /> Email</dt><dd><a href={contactLinks.email}>{contact.email} <Icon name="diagonal" /></a></dd></div>
+            <div><dt><Icon name="facebook" /> Facebook</dt><dd><a href={contactLinks.facebook}>The Lead Bridge on Facebook <Icon name="diagonal" /></a></dd></div>
+            <div><dt><Icon name="pin" /> Location</dt><dd>{contact.location}</dd></div>
+          </dl>
+        </address>
+      </section>
+      <EnquiryForm />
+    </div>
+  </div>
+
+  <section class="closing contact-closing">
+    <div class="container closing-inner">
+      <div class="closing-copy"><span class="accent-rule" aria-hidden="true"></span><h2>Prefer a direct conversation?</h2><p>Message us on WhatsApp or send us an email.</p></div>
+      <div class="actions">
+        <a class="button button-navy" href={contactLinks.whatsapp}>Message on WhatsApp <Icon name="diagonal" /></a>
+        <a class="button button-outline-dark" href={contactLinks.email}>Send an email <Icon name="diagonal" /></a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
