@@ -12,8 +12,11 @@ if (settings.siteUrl) {
   }
 }
 
+const isNetlifyPreview = process.env.NETLIFY === 'true' && process.env.CONTEXT !== 'production';
+const indexableSiteUrl = settings.previewNoindex || isNetlifyPreview ? undefined : settings.siteUrl;
+
 export default defineConfig({
-  site: settings.siteUrl ?? undefined,
+  site: indexableSiteUrl ?? undefined,
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'never' },

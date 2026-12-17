@@ -27,5 +27,11 @@ Use Astro with TypeScript and ordinary CSS, statically generated, matching the w
 - Form opens WhatsApp with encoded text; visitors must press Send themselves. Never display a false 'message sent' confirmation.
 - No external tracking or contact-data storage by default. No secret keys required.
 
+## Search and deployment checks
+- Keep titles and descriptions specific to each page. Use the approved HTTPS origin for self-canonical public URLs and include only those pages in the XML sitemap. Keep homepage structured data factual and based on confirmed business details.
+- Use the exact name The Lead Bridge in the homepage `WebSite` structured data and `og:site_name`. Keep the branded square PNG favicon crawlable at `/favicon.png` and linked from the homepage.
+- Keep preview builds non-indexable and crawlable so Google can read `noindex`. Publish the sitemap and its `robots.txt` declaration for the indexable production build. Keep the 404 and verification file out of the sitemap.
+- Preserve the Google Search Console verification file at the exact public path and keep its contents intact. Verify the file and sitemap on the deployed domain and submit the sitemap in Search Console after deployment approval. The README records the release steps.
+
 ## Expected final report
 List files/routes implemented, design decisions, actual checks run and outcomes, launch blockers (owner copy approval, final logo, final domain, approved imagery), and local preview command. Leave the source ready for deployment, but do not deploy. Update README with maintenance and deployment instructions.

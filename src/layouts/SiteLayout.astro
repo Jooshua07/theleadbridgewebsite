@@ -3,13 +3,32 @@ import headingFont from '@fontsource-variable/montserrat/files/montserrat-latin-
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { brand, getApprovedShareImage, previewNoindex } from '../config/site';
+import { brand, contact, getApprovedShareImage } from '../config/site';
 
 interface Props { title: string; description: string; home?: boolean; noindex?: boolean }
 const { title, description, home = false, noindex = false } = Astro.props;
 const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const approvedShareImage = getApprovedShareImage();
 const socialUrl = canonical && approvedShareImage && new URL(approvedShareImage.path, canonical);
+const homeSchema = home && canonical ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: brand.name,
+      url: canonical.href,
+      inLanguage: 'en-ZM',
+      publisher: { '@id': `${canonical.href}#organization` },
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${canonical.href}#organization`,
+      name: brand.name,
+      url: canonical.href,
+      email: contact.email,
+    },
+  ],
+} : undefined;
 ---
 <!doctype html>
 <html lang="en-ZM" prefix="og: https://ogp.me/ns#">
@@ -18,9 +37,9 @@ const socialUrl = canonical && approvedShareImage && new URL(approvedShareImage.
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {(previewNoindex || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    {!canonical && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#062354" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand.name} />
@@ -34,6 +53,7 @@ const socialUrl = canonical && approvedShareImage && new URL(approvedShareImage.
       <link rel="canonical" href={canonical.href} />
       <meta property="og:url" content={canonical.href} />
     </>}
+    {homeSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(homeSchema).replace(/</g, '\\u003c')} />}
     {socialUrl && approvedShareImage && <>
       <meta property="og:image" content={socialUrl.href} />
       <meta property="og:image:type" content={approvedShareImage.type} />

@@ -1,9 +1,9 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { previewNoindex, routes, siteUrl } from '../config/site';
+import { routes } from '../config/site';
 
 export const getStaticPaths = (() => {
   const paths = [{ params: { seo: 'robots.txt' } }];
-  if (siteUrl && !previewNoindex) paths.push({ params: { seo: 'sitemap.xml' } });
+  if (import.meta.env.SITE) paths.push({ params: { seo: 'sitemap.xml' } });
   return paths;
 }) satisfies GetStaticPaths;
 
@@ -16,6 +16,6 @@ export const GET: APIRoute = ({ params, site }) => {
   }
 
   const robots = ['User-agent: *', 'Allow: /'];
-  if (site && !previewNoindex) robots.push(`Sitemap: ${new URL('/sitemap.xml', site).href}`);
+  if (site) robots.push(`Sitemap: ${new URL('/sitemap.xml', site).href}`);
   return new Response(`${robots.join('\n')}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

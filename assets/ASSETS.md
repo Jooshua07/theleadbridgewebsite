@@ -8,7 +8,8 @@ All published artwork is original SVG created for this project. The artwork and 
 | `public/images/connections.svg` | Original isometric bridge illustration for this site. No stock or third-party elements. | 960 × 600. Decorative, with empty alt and a hidden wrapper. |
 | `public/images/opportunities.svg` | Original network illustration for this site. No stock or third-party elements. | 960 × 600. Decorative, with empty alt and a hidden wrapper. |
 | `public/images/intro-lines.svg` | Original detail illustration for this site. No stock or third-party elements. | 780 × 460. CSS decoration. |
-| `public/favicon.svg` | Provisional text-based favicon created for this site. | 64 × 64. Browser icon. |
+| `public/favicon.svg` | Original artwork for the provisional text-based favicon. | 64 × 64 vector canvas. |
+| `public/favicon.png` | PNG export of `public/favicon.svg` for browsers and Google Search. | 96 × 96. The homepage links to this icon. |
 | `src/components/Icon.astro` | Original interface line icons. | 24 × 24. Hidden from assistive technology because adjacent link text provides the labels. |
 | Montserrat Variable | Self-hosted Fontsource Latin WOFF2, SIL OFL 1.1. | `public/licenses/montserrat-OFL.txt` contains licence and credits. |
 | Inter Variable | Self-hosted Fontsource Latin WOFF2, SIL OFL 1.1. | `public/licenses/inter-OFL.txt` contains licence and credits. |

@@ -1,6 +1,6 @@
 import settings from '../../brief/site-config.json';
 
-export const { brand, contact, previewNoindex, siteUrl } = settings;
+export const { brand, contact } = settings;
 
 export const routes = [
   { href: '/', label: 'Home' },
