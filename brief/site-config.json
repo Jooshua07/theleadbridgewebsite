@@ -11,8 +11,8 @@
     "location": "Kamwala, Lusaka, Zambia",
     "facebook": "https://www.facebook.com/share/1JXuy92X93/?mibextid=wwXIfr"
   },
-  "siteUrl": null,
-  "previewNoindex": true,
+  "siteUrl": "https://theleadbridge.netlify.app",
+  "previewNoindex": false,
   "provisionalColors": {
     "navy": "#062354",
     "blue": "#123D80",
